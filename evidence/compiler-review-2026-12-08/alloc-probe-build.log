@@ -1,0 +1,4 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["gcc", "-c", "-g", "-o", "/tmp/transport-compiler-independent-review/alloc_probe.o", "/tmp/transport-compiler-independent-review/alloc_probe.c"]
+
+exit_code: 0

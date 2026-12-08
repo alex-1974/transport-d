@@ -1,0 +1,38 @@
+cwd: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "test", "--compiler=/home/alexander/.local/bin/dmd-2.113.0", "--force", "--verbose"]
+Determined package version using GIT: transport-d 0.1.1+commit.2.gb8bc971
+Loading local package map at /home/alexander/.dub/packages/local-packages.json
+Note: Failed to determine version of package imagery-d at .. Assuming ~master.
+Lazily loading package containers-d:0.3.1 from /home/alexander/.dub/packages/containers-d/0.3.1/containers-d/
+  Found dependency containers-d 0.3.1
+Lazily loading package error-d:0.4.2 from /home/alexander/.dub/packages/error-d/0.4.2/error-d/
+  Found dependency error-d 0.4.2
+             Generating test runner configuration 'transport-d-test-library' for 'library' (library).
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/async.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/buffer.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/exchange.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/http.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/http_curl.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/observe.d
+Excluding package.d file from test due to https://issues.dlang.org/show_bug.cgi?id=11847
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/source.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/source/transport/stream.d
+Configuring dependent transport-d, deps:"containers-d", "error-d"
+  Configuring dependent containers-d, deps:
+  Configuring dependent error-d, deps:
+    Starting Performing "unittest" build using /home/alexander/.local/bin/dmd-2.113.0 for x86_64.
+    Building containers-d 0.3.1: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -debug -g -w -version=Have_containers_d -I../../../.dub/packages/containers-d/0.3.1/containers-d/source/ ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/blocking_queue.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/element_lifetime.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/inline_storage.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/ring_sequence.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/runtime_storage.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/static_vector.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/storage_contract.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/package.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/ring_buffer.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/runtime_ring_buffer.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/scratch_buffer.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/segmented_buffer.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/static_vector.d ../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/work_stealing_deque.d -lib -of/home/alexander/.dub/cache/containers-d/0.3.1/build/library-unittest-cI_uYwS_4v2uJybUg8iAzA/libcontainers-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/containers-d/0.3.1/build/library-unittest-cI_uYwS_4v2uJybUg8iAzA/libcontainers-d.a to /home/alexander/.dub/packages/containers-d/0.3.1/containers-d
+    Building error-d 0.4.2: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -debug -g -w -version=Have_error_d -I../../../.dub/packages/error-d/0.4.2/error-d/source ../../../.dub/packages/error-d/0.4.2/error-d/source/error_d.d -lib -of/home/alexander/.dub/cache/error-d/0.4.2/build/library-unittest-MrsYE1jUL7z_W4-agDQC0Q/liberror-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/error-d/0.4.2/build/library-unittest-MrsYE1jUL7z_W4-agDQC0Q/liberror-d.a to /home/alexander/.dub/packages/error-d/0.4.2/error-d
+    Building transport-d 0.1.1+commit.2.gb8bc971: building configuration [transport-d-test-library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -debug -g -unittest -w -version=Have_transport_d -version=Have_containers_d -version=Have_error_d -Isource/ -I../../../.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/code/transport-d-test-library-unittest-_39zF-rcHOcxlux7w_bdtg -I../../../.dub/packages/containers-d/0.3.1/containers-d/source/ -I../../../.dub/packages/error-d/0.4.2/error-d/source ../../../.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/code/transport-d-test-library-unittest-_39zF-rcHOcxlux7w_bdtg/dub_test_root.d source/transport/async.d source/transport/buffer.d source/transport/exchange.d source/transport/http.d source/transport/http_curl.d source/transport/observe.d source/transport/package.d source/transport/source.d source/transport/stream.d -c -of/home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/transport-d-test-library-unittest-k7UI1Y1_aDWIwNVhGfnEQg/transport-d-test-library.o -vcolumns
+     Linking transport-d-test-library
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers] /home/alexander/.local/bin/dmd-2.113.0 -of/home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/transport-d-test-library-unittest-k7UI1Y1_aDWIwNVhGfnEQg/transport-d-test-library /home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/transport-d-test-library-unittest-k7UI1Y1_aDWIwNVhGfnEQg/transport-d-test-library.o ../../../.dub/cache/containers-d/0.3.1/build/library-unittest-cI_uYwS_4v2uJybUg8iAzA/libcontainers-d.a ../../../.dub/cache/error-d/0.4.2/build/library-unittest-MrsYE1jUL7z_W4-agDQC0Q/liberror-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/transport-d-test-library-unittest-k7UI1Y1_aDWIwNVhGfnEQg/transport-d-test-library to /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+     Running transport-d-test-library 
+All unit tests have been run successfully.
+
+exit_code: 0

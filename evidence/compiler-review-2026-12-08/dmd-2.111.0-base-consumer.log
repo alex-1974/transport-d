@@ -1,0 +1,12 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/dmd-2.111.0-base/consumer"]
+object.Exception@/tmp/transport-compiler-independent-review/consumer.d(15): retained reservation
+----------------
+/home/alexander/dlang/dmd-2.111.0/linux/bin64/../../src/phobos/std/exception.d:521 pure @safe noreturn std.exception.bailOut!(Exception).bailOut(immutable(char)[], ulong, scope const(char)[]) [0x6418a8faa71b]
+/home/alexander/dlang/dmd-2.111.0/linux/bin64/../../src/phobos/std/exception.d:442 pure @safe bool std.exception.enforce!().enforce!(bool).enforce(bool, lazy const(char)[], immutable(char)[], ulong) [0x6418a8faa69a]
+/tmp/transport-compiler-independent-review/consumer.d:15 @safe void independent_consumer.check(bool, immutable(char)[]) [0x6418a8fa8e1c]
+/tmp/transport-compiler-independent-review/consumer.d:19 @safe void independent_consumer.observe(transport.buffer.SegmentedByteBuffer, const(ubyte)[], ulong) [0x6418a8fa8ecd]
+/tmp/transport-compiler-independent-review/consumer.d:60 @safe void independent_consumer.tableCases() [0x6418a8fa9672]
+/tmp/transport-compiler-independent-review/consumer.d:114 _Dmain [0x6418a8faa40c]
+
+exit_code: 1

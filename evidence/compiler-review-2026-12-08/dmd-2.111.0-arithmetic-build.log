@@ -1,0 +1,4 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/home/alexander/.local/bin/dmd-2.111.0", "-g", "-w", "/tmp/transport-compiler-independent-review/arithmetic.d", "-of=/tmp/transport-compiler-independent-review/dmd-2.111.0-head/arithmetic"]
+
+exit_code: 0

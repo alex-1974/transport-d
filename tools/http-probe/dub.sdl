@@ -1,0 +1,6 @@
+name "transport-d-http-probe"
+description "Local HTTP range and upload integration probe"
+targetType "executable"
+sourcePaths "."
+sourceFiles "../http_probe.d"
+dependency "transport-d" path="../.."

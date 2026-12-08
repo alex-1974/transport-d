@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Keep the wrapper's bounded payload-capacity reservation after reset; report
+  logical readable chunk count separately. The reservation is an explicit
+  upper bound, rather than a physical allocator/RSS measurement.
+- Run existing transport contracts and local HTTP integration with actual
+  selected DMD/LDC compilers; close the fixture's buffered file before reading.
+
 ## 0.1.0
 
 Initial synchronous transport release candidate.
