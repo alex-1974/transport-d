@@ -1,0 +1,55 @@
+{
+  "head_after": "472d4dda73794b3ba0ab1dd87cec26cf4cc768c4",
+  "final_status": "?? evidence/compiler-matrix/2026-12-08-fixed/\n?? evidence/compiler-matrix/2026-12-08/\n?? evidence/compiler-matrix/preflight/\n?? tests/dub.selections.json\n?? tools/http-probe/dub.selections.json\n",
+  "checkout_status_unchanged": true,
+  "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.44",
+  "compilers": {
+    "dmd-2.111.0": {
+      "path": "/home/alexander/.local/bin/dmd-2.111.0",
+      "realpath": "/home/alexander/dlang/dmd-2.111.0/linux/bin64/dmd",
+      "sha256": "2a0276edee0c889f0eb819d1e5fdae42094ebaca4c9d533f8227359cfcc4e5a0"
+    },
+    "ldc-1.43.0": {
+      "path": "/home/alexander/.local/bin/ldc-1.43.0",
+      "realpath": "/home/alexander/dlang/ldc-1.43.0/bin/ldc2",
+      "sha256": "06e4bb5bb6abe26a0201e6b112beb19810a13947c7389ebb41493c45bafe9604"
+    }
+  },
+  "sources": {
+    "head/source/transport/async.d": "6ef873a06911f23b1d659547673e069700366f0a9bbe8848ffff6d93265e821b",
+    "head/source/transport/buffer.d": "1441028d3ab80c37193dd98bb1181cb17dbc47e1e5b8418443dcd9d0f502b47a",
+    "head/source/transport/exchange.d": "e1960a153d0aa369902e098e30fb46a1f3ea49a64d268808ce6d6126dd2d494f",
+    "head/source/transport/http.d": "bab2f9bedd540c58aa31eeb9abef05d1676d0d5d40d6180377db0cdfbde92eb3",
+    "head/source/transport/http_curl.d": "45742642e6ad3e6319528d8b524b6ca199b2e299bd1ab75e99205e7af30b6f33",
+    "head/source/transport/observe.d": "91a713237fcc9d01e57b2737429129d1b1a0adc7b4b2fcc25ff288c4d7054562",
+    "head/source/transport/package.d": "e5bf5c0a442573a1c48b5db0334b9f75bce4d728ce6892275359653a9350448d",
+    "head/source/transport/source.d": "2c47f5882cd1da4ca17f770e0abe5a84e92b736a44f1226f2eda49b45f02ff08",
+    "head/source/transport/stream.d": "38f46fd59e3e8af78994462f968d070a9b7da0b73a246d586671e9c15f84361b",
+    "base/source/transport/async.d": "6ef873a06911f23b1d659547673e069700366f0a9bbe8848ffff6d93265e821b",
+    "base/source/transport/buffer.d": "20459b2437ef16911119f9c914ff0ffef426286cb993c7e1c9c164e45a667013",
+    "base/source/transport/exchange.d": "e1960a153d0aa369902e098e30fb46a1f3ea49a64d268808ce6d6126dd2d494f",
+    "base/source/transport/http.d": "bab2f9bedd540c58aa31eeb9abef05d1676d0d5d40d6180377db0cdfbde92eb3",
+    "base/source/transport/http_curl.d": "45742642e6ad3e6319528d8b524b6ca199b2e299bd1ab75e99205e7af30b6f33",
+    "base/source/transport/observe.d": "91a713237fcc9d01e57b2737429129d1b1a0adc7b4b2fcc25ff288c4d7054562",
+    "base/source/transport/package.d": "e5bf5c0a442573a1c48b5db0334b9f75bce4d728ce6892275359653a9350448d",
+    "base/source/transport/source.d": "2c47f5882cd1da4ca17f770e0abe5a84e92b736a44f1226f2eda49b45f02ff08",
+    "base/source/transport/stream.d": "38f46fd59e3e8af78994462f968d070a9b7da0b73a246d586671e9c15f84361b",
+    "deps/containers-d/dub.json": "50ec682032d301eb853476882299d5eaf1d056cdeb07b8b46fafe4639cb37ef4",
+    "deps/containers-d/source/containers/blocking_queue.d": "8125e69c5fda2aadb60b4fe19e46297738fd7b61a912cc93b6513c0d57bc42a9",
+    "deps/containers-d/source/containers/internal/element_lifetime.d": "e40c1f29ff0592b74570835fd00931e480035aa77c55b785c93284ae08f52abd",
+    "deps/containers-d/source/containers/internal/inline_storage.d": "c0fdfb73c04a5577ba3f21a5c6d0fbae8ce5cbbf0affdda3a953a011634f42fa",
+    "deps/containers-d/source/containers/internal/ring_sequence.d": "1b120050dd86a2f2495061fcfbd7a68f3aa772eee90eb0200df3033725d3ddbf",
+    "deps/containers-d/source/containers/internal/runtime_storage.d": "3f6e06bb00a5ab52b0d74a6b408cda7a7265221123e3ed89440cdc119be9dbf0",
+    "deps/containers-d/source/containers/internal/static_vector.d": "3b15695a9f2682d08eb7184e88275367dd438d48aa3fbd153c1bb9343baecc8c",
+    "deps/containers-d/source/containers/internal/storage_contract.d": "cf6a84ff1af190f2cd1c489479837bd6bcd0ba97a433e7496909619ade0585fd",
+    "deps/containers-d/source/containers/package.d": "9df236371e2c1167ee9a992f2f6bbf3de66b380dcaabec3850ea1c71546d3c81",
+    "deps/containers-d/source/containers/ring_buffer.d": "680639bb397a26ae18c54d474d2d6fe34277882cd3a9e609ab9d30f3b3611ddd",
+    "deps/containers-d/source/containers/runtime_ring_buffer.d": "c7af6627da87432ca9a11b270213b3bbc16ebe351ca7e308409b90ef8a24264b",
+    "deps/containers-d/source/containers/scratch_buffer.d": "664a9fca8127d52d734ade05cbba24678bc40fcbf2f921e4e5b8214d04980322",
+    "deps/containers-d/source/containers/segmented_buffer.d": "95a1bba39669e491508ab1416f2cba1cc8657896cc51fdcf44886c24df3ab39f",
+    "deps/containers-d/source/containers/static_vector.d": "84591e6dffd69e5d293cce0e1193cf25b6da2f6c6f2072e2e9a7cf414e5881de",
+    "deps/containers-d/source/containers/work_stealing_deque.d": "33fd055c4f15c4a26f70a745c6c080356c44d11a8110fd60748ab1ad1a622373",
+    "deps/error-d/dub.json": "564a961c55bfe8a6a7968b74a788dce93855cf7b6cd8449fa3600c522de2da99",
+    "deps/error-d/source/error_d.d": "aa6471d2933aaeca4b2d029bf19925c57513c32b17c1837fc07fff0cba48a200"
+  }
+}

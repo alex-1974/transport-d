@@ -1,0 +1,23 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/ldc-1.43.0-base/consumer"]
+object.Exception@/tmp/transport-compiler-independent-review/consumer.d(15): retained reservation
+----------------
+??:? [0x60b73df70bde]
+??:? [0x60b73df70862]
+??:? [0x60b73df929ce]
+??:? [0x60b73df772bc]
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/exception.d:522 [0x60b73df1e49a]
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/exception.d:442 [0x60b73df1c877]
+consumer.d:15 [0x60b73df1c803]
+consumer.d:19 [0x60b73df1c918]
+consumer.d:60 [0x60b73df1d0af]
+consumer.d:114 [0x60b73df1e3ae]
+??:? [0x60b73df76fdc]
+??:? [0x60b73df76ee1]
+??:? [0x60b73df76d4c]
+/home/alexander/dlang/ldc-1.43.0/bin/../import/core/internal/entrypoint.d:42 [0x60b73df1ec61]
+??:? [0x7b7ef782a640]
+??:? __libc_start_main [0x7b7ef782a757]
+??:? [0x60b73df12054]
+
+exit_code: 1

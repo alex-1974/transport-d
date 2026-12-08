@@ -1,0 +1,8 @@
+{
+  "repository": "/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers",
+  "head": "472d4dda73794b3ba0ab1dd87cec26cf4cc768c4",
+  "base": "b8bc9713ca8611ebfa141d1c20506d8e1f5f4aab",
+  "branch": "codex/controlled-compilers",
+  "initial_status": "?? evidence/compiler-matrix/2026-12-08-fixed/\n?? evidence/compiler-matrix/2026-12-08/\n?? evidence/compiler-matrix/preflight/\n?? tests/dub.selections.json\n?? tools/http-probe/dub.selections.json\n",
+  "scope": "production buffer reservation/reset and regression reach; independent public-root consumer on DMD 2.111.0/LDC 1.43.0; overflow proof and bounded machine arithmetic probe; provider allocation/failure behavior; no source checkout mutations or remote operations"
+}
