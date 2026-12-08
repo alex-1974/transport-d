@@ -133,3 +133,8 @@ dub test --compiler=dmd
 dub test --compiler=ldc2
 tools/http_integration.sh
 ```
+
+## Compiler verification
+
+The [controlled compiler matrix](docs/compiler-matrix-adoption.md) documents
+explicit toolchains, fast checks, diagnostic comparisons and retained failures.

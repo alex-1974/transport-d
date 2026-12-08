@@ -1,0 +1,10 @@
+
+# Local compiler/build products and rerunnable evidence
+.workspace/
+.dub/
+__pycache__/
+evidence/compiler-matrix/local/
+*-test-library
+libtransport-d.a
+tests/*-test-library
+tools/http-probe/transport-d-http-probe
