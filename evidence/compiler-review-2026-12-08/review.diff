@@ -1,0 +1,122 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0b539d6..8c4ccd8 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,13 @@
+ # Changelog
+ 
++## Unreleased
++
++- Keep the wrapper's bounded payload-capacity reservation after reset; report
++  logical readable chunk count separately. The reservation is an explicit
++  upper bound, rather than a physical allocator/RSS measurement.
++- Run existing transport contracts and local HTTP integration with actual
++  selected DMD/LDC compilers; close the fixture's buffered file before reading.
++
+ ## 0.1.0
+ 
+ Initial synchronous transport release candidate.
+diff --git a/docs/SEGMENTED_BYTE_BUFFER.md b/docs/SEGMENTED_BYTE_BUFFER.md
+index ba522df..5c91334 100644
+--- a/docs/SEGMENTED_BYTE_BUFFER.md
++++ b/docs/SEGMENTED_BYTE_BUFFER.md
+@@ -26,8 +26,9 @@ received.reset();
+ - `chunkSize`: maximum size of one acquired chunk;
+ - `maximumBytes`: maximum logical payload accepted;
+ - `length`: bytes currently retained;
+-- `capacity`: bytes reserved in acquired chunks;
+-- `chunkCount`: number of acquired chunks;
++- `capacity`: retained segment-size payload reservation upper bound, capped by
++  `maximumBytes`; excludes allocator metadata and is not an RSS measurement;
++- `chunkCount`: number of logical chunks currently containing readable bytes;
+ - `chunks`: ordered borrowed byte chunks;
+ - `append`: accept a complete input chunk or reject it without partial input;
+ - `reset`: clear logical contents while retaining acquired capacity.
+diff --git a/source/transport/buffer.d b/source/transport/buffer.d
+index 2444190..d1b9332 100644
+--- a/source/transport/buffer.d
++++ b/source/transport/buffer.d
+@@ -20,6 +20,7 @@ class SegmentedByteBuffer : ByteSink
+     private ContainerSegmentedByteBuffer buffer;
+     private size_t chunkSize;
+     private size_t maximumSize;
++    private size_t retainedReservation;
+ 
+     /**
+      * Creates an empty chunk buffer.
+@@ -48,16 +49,18 @@ class SegmentedByteBuffer : ByteSink
+         return maximumSize;
+     }
+ 
+-    /// Number of chunks acquired for this buffer.
++    /// Number of logical chunks currently containing readable bytes.
+     @property size_t chunkCount() const @safe pure nothrow
+     {
+         return buffer.segmentCount;
+     }
+ 
+-    /// Bytes reserved in acquired chunks. Reset retains this capacity.
++    /// Bounded payload reservation reached by this wrapper. Reset retains it.
++    /// This is a segment-size upper bound, excluding allocator metadata/RSS;
++    /// the provider does not expose a physical-allocation measurement.
+     @property size_t capacity() const @safe pure nothrow
+     {
+-        return buffer.segmentCount * chunkSize;
++        return retainedReservation;
+     }
+ 
+     /**
+@@ -88,6 +91,18 @@ class SegmentedByteBuffer : ByteSink
+         if (source.length > maximumSize - buffer.length)
+             return WriteResult.failure(WriteFailure(WriteError.limitExceeded, 0));
+         const accepted = buffer.append(source);
++        // Only this wrapper appends/resets; no consume or raw provider escapes.
++        // Bound rounding by maximumSize before addition to avoid overflow.
++        size_t reservation = buffer.length;
++        const remainder = reservation % chunkSize;
++        if (remainder)
++        {
++            const padding = chunkSize - remainder;
++            reservation += padding > maximumSize - reservation
++                ? maximumSize - reservation : padding;
++        }
++        if (reservation > retainedReservation)
++            retainedReservation = reservation;
+         return accepted == source.length
+             ? WriteResult.success(WriteValue(accepted))
+             : WriteResult.failure(WriteFailure(WriteError.destinationFailure, accepted));
+diff --git a/tests/dub.sdl b/tests/dub.sdl
+new file mode 100644
+index 0000000..bea682c
+--- /dev/null
++++ b/tests/dub.sdl
+@@ -0,0 +1,5 @@
++name "transport-d-contract-tests"
++description "Existing transport and consumer unittest probes"
++targetType "library"
++sourcePaths "."
++dependency "transport-d" path=".."
+diff --git a/tests/transport_test.d b/tests/transport_test.d
+index cfc9ba6..77bdcd9 100644
+--- a/tests/transport_test.d
++++ b/tests/transport_test.d
+@@ -117,6 +117,7 @@ private final class FakeExchange : HttpExchange
+     auto sink = new FileSink(outputPath);
+     auto transfer = copyTo(source, sink, TransferLimits(8, 3));
+     assert(transfer.hasValue && transfer.value.bytesTransferred == bytes.length);
++    sink.close(); // FileSink publishes buffered bytes on explicit close.
+     assert(cast(const(ubyte)[]) read(outputPath) == bytes[]);
+ 
+     auto overwrite = new FileSink(outputPath);
+@@ -157,6 +158,11 @@ private final class FakeExchange : HttpExchange
+     assert(segmented.length == 0 && segmented.capacity == 6);
+     assert(segmented.maximumBytes == 8);
+     assert(segmented.write([9, 8]).hasValue);
++    assert(segmented.write([7,6,5,4,3,2]).hasValue);
++    assert(segmented.capacity == 8); // Final partial chunk is capped by budget.
++    segmented.reset();
++    assert(segmented.chunkCount == 0 && segmented.capacity == 8);
++    assert(segmented.write([1]).hasValue && segmented.capacity == 8);
+     assert(collectException!Exception(new SegmentedByteBuffer(0)) !is null);
+ 
+     auto asyncSource = new AsyncSourceAdapter(new MemorySource([0, 1, 2, 3]));

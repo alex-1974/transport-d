@@ -1,20 +1,12 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## Unreleased
 
-Breaking release: transport result values now use `error-d.Result` with
-transport-owned error domains and explicit success/failure payloads.
-
-- added generic bounded synchronous `HttpExchange` support;
-- added caller-selected HTTP methods, ordinary and sensitive headers;
-- preserved exact HTTP response status, headers and bounded response bodies;
-- separated completed HTTP responses from transport and resource-limit errors;
-- added deterministic exchange substitution for protocol tests;
-- migrated source, sink, transfer, stream and observation APIs to `error-d`;
-- retained specialized `HttpSource` and `HttpSink` convenience APIs.
-
-Release publication is pending final consumer qualification and main
-promotion.
+- Keep the wrapper's bounded payload-capacity reservation after reset; report
+  logical readable chunk count separately. The reservation is an explicit
+  upper bound, rather than a physical allocator/RSS measurement.
+- Run existing transport contracts and local HTTP integration with actual
+  selected DMD/LDC compilers; close the fixture's buffered file before reading.
 
 ## 0.1.0
 

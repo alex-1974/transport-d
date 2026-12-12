@@ -1,0 +1,6 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/ldc-1.43.0-head/contracts"]
+2 modules passed unittests
+transport memory/range contract passed
+
+exit_code: 0

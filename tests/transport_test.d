@@ -117,6 +117,7 @@ private final class FakeExchange : HttpExchange
     auto sink = new FileSink(outputPath);
     auto transfer = copyTo(source, sink, TransferLimits(8, 3));
     assert(transfer.hasValue && transfer.value.bytesTransferred == bytes.length);
+    sink.close(); // FileSink publishes buffered bytes on explicit close.
     assert(cast(const(ubyte)[]) read(outputPath) == bytes[]);
 
     auto overwrite = new FileSink(outputPath);
@@ -157,6 +158,11 @@ private final class FakeExchange : HttpExchange
     assert(segmented.length == 0 && segmented.capacity == 6);
     assert(segmented.maximumBytes == 8);
     assert(segmented.write([9, 8]).hasValue);
+    assert(segmented.write([7,6,5,4,3,2]).hasValue);
+    assert(segmented.capacity == 8); // Final partial chunk is capped by budget.
+    segmented.reset();
+    assert(segmented.chunkCount == 0 && segmented.capacity == 8);
+    assert(segmented.write([1]).hasValue && segmented.capacity == 8);
     assert(collectException!Exception(new SegmentedByteBuffer(0)) !is null);
 
     auto asyncSource = new AsyncSourceAdapter(new MemorySource([0, 1, 2, 3]));

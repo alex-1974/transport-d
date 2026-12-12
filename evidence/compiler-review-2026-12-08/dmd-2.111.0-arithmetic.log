@@ -1,0 +1,5 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/dmd-2.111.0-head/arithmetic", "/tmp/transport-compiler-independent-review/arithmetic-cases.tsv"]
+PASS exact production rounding block against independent Python arbitrary-precision oracle; cases=241669
+
+exit_code: 0
