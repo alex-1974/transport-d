@@ -20,6 +20,7 @@ class SegmentedByteBuffer : ByteSink
     private ContainerSegmentedByteBuffer buffer;
     private size_t chunkSize;
     private size_t maximumSize;
+    private size_t retainedReservation;
 
     /**
      * Creates an empty chunk buffer.
@@ -48,16 +49,18 @@ class SegmentedByteBuffer : ByteSink
         return maximumSize;
     }
 
-    /// Number of chunks acquired for this buffer.
+    /// Number of logical chunks currently containing readable bytes.
     @property size_t chunkCount() const @safe pure nothrow
     {
         return buffer.segmentCount;
     }
 
-    /// Bytes reserved in acquired chunks. Reset retains this capacity.
+    /// Bounded payload reservation reached by this wrapper. Reset retains it.
+    /// This is a segment-size upper bound, excluding allocator metadata/RSS;
+    /// the provider does not expose a physical-allocation measurement.
     @property size_t capacity() const @safe pure nothrow
     {
-        return buffer.segmentCount * chunkSize;
+        return retainedReservation;
     }
 
     /**
@@ -88,6 +91,18 @@ class SegmentedByteBuffer : ByteSink
         if (source.length > maximumSize - buffer.length)
             return WriteResult.failure(WriteFailure(WriteError.limitExceeded, 0));
         const accepted = buffer.append(source);
+        // Only this wrapper appends/resets; no consume or raw provider escapes.
+        // Bound rounding by maximumSize before addition to avoid overflow.
+        size_t reservation = buffer.length;
+        const remainder = reservation % chunkSize;
+        if (remainder)
+        {
+            const padding = chunkSize - remainder;
+            reservation += padding > maximumSize - reservation
+                ? maximumSize - reservation : padding;
+        }
+        if (reservation > retainedReservation)
+            retainedReservation = reservation;
         return accepted == source.length
             ? WriteResult.success(WriteValue(accepted))
             : WriteResult.failure(WriteFailure(WriteError.destinationFailure, accepted));

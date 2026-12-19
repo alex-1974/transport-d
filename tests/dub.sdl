@@ -1,0 +1,5 @@
+name "transport-d-contract-tests"
+description "Existing transport and consumer unittest probes"
+targetType "library"
+sourcePaths "."
+dependency "transport-d" path=".."

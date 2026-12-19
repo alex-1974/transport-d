@@ -164,7 +164,7 @@ class FileSource : ByteSource
                 || range.length > cast(ulong) size - range.offset)
                 return readFailure(ReadError.invalidRange);
             file.seek(cast(long) range.offset, SEEK_SET);
-            auto read = file.rawRead(destination[0 .. range.length]);
+            auto read = trustedRawRead(file, destination[0 .. range.length]);
             if (read.length != range.length)
                 return readFailure(ReadError.rangeUnavailable, read.length);
             return readSuccess(read.length);
@@ -192,7 +192,7 @@ class FileSource : ByteSource
             auto count = cast(size_t)(cast(ulong) size - offset);
             if (count > destination.length) count = destination.length;
             file.seek(cast(long) offset, SEEK_SET);
-            auto read = file.rawRead(destination[0 .. count]);
+            auto read = trustedRawRead(file, destination[0 .. count]);
             return read.length == count
                 ? readSuccess(count)
                 : readFailure(ReadError.rangeUnavailable, read.length);
@@ -260,11 +260,26 @@ class FileSink : ByteSink
                 file = File(path, append ? "ab" : "wb");
                 opened = true;
             }
-            file.rawWrite(source);
+            trustedRawWrite(file, source);
             return writeSuccess(source.length);
         }
         catch (Exception) return writeFailure(WriteError.destinationFailure);
     }
+}
+
+// Phobos' Windows implementation of rawRead/rawWrite currently acquires the
+// CRT binary-mode state through an @system path (LDC 1.43). Keep the public
+// methods @safe while constraining the trusted boundary to these qualified
+// calls. The File handle and caller-owned slice are valid for the duration of
+// each call and no pointer escapes.
+private ubyte[] trustedRawRead(ref File file, ubyte[] destination) @trusted
+{
+    return file.rawRead(destination);
+}
+
+private void trustedRawWrite(ref File file, scope const(ubyte)[] source) @trusted
+{
+    file.rawWrite(source);
 }
 
 TransferResult copyTo(ByteSource source, ByteSink sink,

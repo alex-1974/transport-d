@@ -1,0 +1,6 @@
+
+# Controlled-comparison logs are repository evidence.
+/evidence/ export-ignore
+
+# Preserve raw command output, including emitted trailing spaces.
+/evidence/** -whitespace

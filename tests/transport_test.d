@@ -1,5 +1,6 @@
 import transport;
-import std.file : read, remove, write;
+import std.file : read, remove, tempDir, write;
+import std.path : buildPath;
 import std.exception : collectException;
 import std.stdio : writeln;
 import error_d : Result;
@@ -51,7 +52,7 @@ private final class FakeExchange : HttpExchange
     assert(tailRead.hasValue && tailRead.value.bytesRead == 3 && cursor.position == 8);
     assert(tail[0 .. 3] == [5, 6, 7]);
     assert(cursor.read(tail[]).error.kind == ReadError.endOfSource);
-    enum readerPath = "/tmp/transport-d-reader-test.bin";
+    auto readerPath = buildPath(tempDir, "transport-d-reader-test.bin");
     write(readerPath, bytes[]);
     scope (exit) remove(readerPath);
     auto fileReader = new FileReader(readerPath);
@@ -96,7 +97,7 @@ private final class FakeExchange : HttpExchange
 
 @safe unittest
 {
-    enum path = "/tmp/transport-d-file-test.bin";
+    auto path = buildPath(tempDir, "transport-d-file-test.bin");
     const ubyte[8] bytes = [10, 11, 12, 13, 14, 15, 16, 17];
     write(path, bytes[]);
     scope (exit) remove(path);
@@ -112,11 +113,12 @@ private final class FakeExchange : HttpExchange
     assert(source.read(ByteRange(8, 1), output[]).error.kind == ReadError.endOfSource);
     assert(source.read(ByteRange(0, 4), output[]).error.kind == ReadError.destinationTooSmall);
 
-    enum outputPath = "/tmp/transport-d-file-output.bin";
+    auto outputPath = buildPath(tempDir, "transport-d-file-output.bin");
     scope (exit) remove(outputPath);
     auto sink = new FileSink(outputPath);
     auto transfer = copyTo(source, sink, TransferLimits(8, 3));
     assert(transfer.hasValue && transfer.value.bytesTransferred == bytes.length);
+    sink.close(); // FileSink publishes buffered bytes on explicit close.
     assert(cast(const(ubyte)[]) read(outputPath) == bytes[]);
 
     auto overwrite = new FileSink(outputPath);
@@ -129,7 +131,8 @@ private final class FakeExchange : HttpExchange
 
 @safe unittest
 {
-    auto missing = new FileSource("/tmp/transport-d-file-does-not-exist.bin");
+    auto missing = new FileSource(buildPath(tempDir,
+        "transport-d-file-does-not-exist.bin"));
     ubyte[1] output;
     assert(missing.read(ByteRange(0, 1), output[]).error.kind == ReadError.sourceFailure);
 
@@ -157,6 +160,11 @@ private final class FakeExchange : HttpExchange
     assert(segmented.length == 0 && segmented.capacity == 6);
     assert(segmented.maximumBytes == 8);
     assert(segmented.write([9, 8]).hasValue);
+    assert(segmented.write([7,6,5,4,3,2]).hasValue);
+    assert(segmented.capacity == 8); // Final partial chunk is capped by budget.
+    segmented.reset();
+    assert(segmented.chunkCount == 0 && segmented.capacity == 8);
+    assert(segmented.write([1]).hasValue && segmented.capacity == 8);
     assert(collectException!Exception(new SegmentedByteBuffer(0)) !is null);
 
     auto asyncSource = new AsyncSourceAdapter(new MemorySource([0, 1, 2, 3]));

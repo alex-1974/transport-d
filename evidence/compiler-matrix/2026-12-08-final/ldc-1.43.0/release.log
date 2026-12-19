@@ -1,0 +1,19 @@
+cwd: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "build", "--build=release", "--compiler=/home/alexander/.local/bin/ldc-1.43.0", "--force", "--verbose"]
+Determined package version using GIT: transport-d 0.1.1+commit.2.gb8bc971
+Loading local package map at /home/alexander/.dub/packages/local-packages.json
+Note: Failed to determine version of package imagery-d at .. Assuming ~master.
+Lazily loading package containers-d:0.3.1 from /home/alexander/.dub/packages/containers-d/0.3.1/containers-d/
+  Found dependency containers-d 0.3.1
+Lazily loading package error-d:0.4.2 from /home/alexander/.dub/packages/error-d/0.4.2/error-d/
+  Found dependency error-d 0.4.2
+Generating using build
+Configuring dependent transport-d, deps:"containers-d", "error-d"
+  Configuring dependent containers-d, deps:
+  Configuring dependent error-d, deps:
+    Starting Performing "release" build using /home/alexander/.local/bin/ldc-1.43.0 for x86_64.
+    Building transport-d 0.1.1+commit.2.gb8bc971: building configuration [library]
+/home/alexander/.local/bin/ldc-1.43.0 -release -enable-inlining -Hkeep-all-bodies -O3 -w -d-version=Have_transport_d -d-version=Have_containers_d -d-version=Have_error_d -Isource/ -I../../../.dub/packages/containers-d/0.3.1/containers-d/source/ -I../../../.dub/packages/error-d/0.4.2/error-d/source source/transport/async.d source/transport/buffer.d source/transport/exchange.d source/transport/http.d source/transport/http_curl.d source/transport/observe.d source/transport/package.d source/transport/source.d source/transport/stream.d -lib -oq -cleanup-obj -of/home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/library-release-7IdgCDy_e5JRzs9S6XFNaw/libtransport-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/library-release-7IdgCDy_e5JRzs9S6XFNaw/libtransport-d.a to /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+
+exit_code: 0

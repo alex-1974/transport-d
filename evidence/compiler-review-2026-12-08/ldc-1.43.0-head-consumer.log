@@ -1,0 +1,8 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/ldc-1.43.0-head/consumer"]
+PASS table cases: 225 configurations x 160 steps; checks=571505
+provider first full: allocation calls=3 requested payload bytes=8 wrapper capacity=8
+PASS provider full/partial recycle: 81 reuses without new payload allocation
+PASS independent consumer; checks=572719
+
+exit_code: 0

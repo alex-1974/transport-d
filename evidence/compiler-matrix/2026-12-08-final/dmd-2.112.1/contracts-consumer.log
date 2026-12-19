@@ -1,0 +1,39 @@
+cwd: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+command: ["/home/alexander/.local/bin/dub-dlang-baseline", "test", "--root=tests", "--compiler=/home/alexander/.local/bin/dmd-2.112.1", "--force", "--verbose"]
+Note: Failed to determine version of package transport-d-contract-tests at .. Assuming ~master.
+Determined package version using GIT: transport-d 0.1.1+commit.2.gb8bc971
+  Found dependency transport-d @..
+Loading local package map at /home/alexander/.dub/packages/local-packages.json
+Note: Failed to determine version of package imagery-d at .. Assuming ~master.
+Lazily loading package containers-d:0.3.1 from /home/alexander/.dub/packages/containers-d/0.3.1/containers-d/
+    Found dependency containers-d 0.3.1
+Lazily loading package error-d:0.4.2 from /home/alexander/.dub/packages/error-d/0.4.2/error-d/
+    Found dependency error-d 0.4.2
+     Warning Package transport-d-contract-tests (configuration "library") defines no import paths, use {"importPaths": [...]} or the default package directory structure to fix this.
+             Generating test runner configuration 'transport-d-contract-tests-test-library' for 'library' (library).
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests/consumer_probe.d
+Get module name from path: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests/transport_test.d
+Configuring dependent transport-d-contract-tests, deps:"transport-d"
+  Configuring dependent transport-d, deps:"containers-d", "error-d"
+    Configuring dependent containers-d, deps:
+    Configuring dependent error-d, deps:
+    Starting Performing "unittest" build using /home/alexander/.local/bin/dmd-2.112.1 for x86_64.
+    Building containers-d 0.3.1: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -w -version=Have_containers_d -I../../../../.dub/packages/containers-d/0.3.1/containers-d/source/ ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/blocking_queue.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/element_lifetime.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/inline_storage.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/ring_sequence.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/runtime_storage.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/static_vector.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/internal/storage_contract.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/package.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/ring_buffer.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/runtime_ring_buffer.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/scratch_buffer.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/segmented_buffer.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/static_vector.d ../../../../.dub/packages/containers-d/0.3.1/containers-d/source/containers/work_stealing_deque.d -lib -of/home/alexander/.dub/cache/containers-d/0.3.1/build/library-unittest-IKzx2jNSvdNiop7m6gbryw/libcontainers-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/containers-d/0.3.1/build/library-unittest-IKzx2jNSvdNiop7m6gbryw/libcontainers-d.a to /home/alexander/.dub/packages/containers-d/0.3.1/containers-d
+    Building error-d 0.4.2: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -w -version=Have_error_d -I../../../../.dub/packages/error-d/0.4.2/error-d/source ../../../../.dub/packages/error-d/0.4.2/error-d/source/error_d.d -lib -of/home/alexander/.dub/cache/error-d/0.4.2/build/library-unittest-tvkMKaCPX6OO6KGYJbrR1w/liberror-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/error-d/0.4.2/build/library-unittest-tvkMKaCPX6OO6KGYJbrR1w/liberror-d.a to /home/alexander/.dub/packages/error-d/0.4.2/error-d
+    Building transport-d 0.1.1+commit.2.gb8bc971: building configuration [library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -w -version=Have_transport_d -version=Have_containers_d -version=Have_error_d -I../source/ -I../../../../.dub/packages/containers-d/0.3.1/containers-d/source/ -I../../../../.dub/packages/error-d/0.4.2/error-d/source ../source/transport/async.d ../source/transport/buffer.d ../source/transport/exchange.d ../source/transport/http.d ../source/transport/http_curl.d ../source/transport/observe.d ../source/transport/package.d ../source/transport/source.d ../source/transport/stream.d -lib -of/home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/library-unittest-qY_07f2fudQxCqaUT3Kkxw/libtransport-d.a -vcolumns
+Copying target from /home/alexander/.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/library-unittest-qY_07f2fudQxCqaUT3Kkxw/libtransport-d.a to /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+    Building transport-d-contract-tests ~master: building configuration [transport-d-contract-tests-test-library]
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests] /home/alexander/.local/bin/dmd-2.112.1 -debug -g -unittest -w -version=Have_transport_d_contract_tests -version=Have_transport_d -version=Have_containers_d -version=Have_error_d -I../../../../.dub/cache/transport-d-contract-tests/~master/code/transport-d-contract-tests-test-library-unittest-EriSj1tfyvWPDXdeuh-S9g -I../source/ -I../../../../.dub/packages/containers-d/0.3.1/containers-d/source/ -I../../../../.dub/packages/error-d/0.4.2/error-d/source ../../../../.dub/cache/transport-d-contract-tests/~master/code/transport-d-contract-tests-test-library-unittest-EriSj1tfyvWPDXdeuh-S9g/dub_test_root.d consumer_probe.d transport_test.d -c -of/home/alexander/.dub/cache/transport-d-contract-tests/~master/build/transport-d-contract-tests-test-library-unittest-OOdG0Xmzjk1tK3htwMLNwA/transport-d-contract-tests-test-library.o -vcolumns
+     Linking transport-d-contract-tests-test-library
+[cwd=/home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests] /home/alexander/.local/bin/dmd-2.112.1 -of/home/alexander/.dub/cache/transport-d-contract-tests/~master/build/transport-d-contract-tests-test-library-unittest-OOdG0Xmzjk1tK3htwMLNwA/transport-d-contract-tests-test-library /home/alexander/.dub/cache/transport-d-contract-tests/~master/build/transport-d-contract-tests-test-library-unittest-OOdG0Xmzjk1tK3htwMLNwA/transport-d-contract-tests-test-library.o ../../../../.dub/cache/transport-d/0.1.1+commit.2.gb8bc971/build/library-unittest-qY_07f2fudQxCqaUT3Kkxw/libtransport-d.a ../../../../.dub/cache/containers-d/0.3.1/build/library-unittest-IKzx2jNSvdNiop7m6gbryw/libcontainers-d.a ../../../../.dub/cache/error-d/0.4.2/build/library-unittest-tvkMKaCPX6OO6KGYJbrR1w/liberror-d.a -L--no-as-needed -g
+Copying target from /home/alexander/.dub/cache/transport-d-contract-tests/~master/build/transport-d-contract-tests-test-library-unittest-OOdG0Xmzjk1tK3htwMLNwA/transport-d-contract-tests-test-library to /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers/tests
+     Running transport-d-contract-tests-test-library 
+2 modules passed unittests
+transport memory/range contract passed
+
+exit_code: 0

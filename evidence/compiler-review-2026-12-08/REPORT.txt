@@ -1,0 +1,184 @@
+Independent bounded production-buffer review
+============================================
+
+Verdict: no actionable findings within normal returning append/write, configured
+limit rejection, reset/reuse, or the changed regression scope. This is a scoped
+review of the production buffer correction, not approval of the entire compiler
+rollout or a release qualification. Runtime Error recovery is excluded; see the
+explicit fault-injection observation below.
+
+Revision and scope
+------------------
+Repository: /home/alexander/Dokumente/ChatGPT/transport-controlled-compilers
+Branch: codex/controlled-compilers
+Reviewed committed head: 472d4dda73794b3ba0ab1dd87cec26cf4cc768c4
+Compared base: b8bc9713ca8611ebfa141d1c20506d8e1f5f4aab
+Production delta: source/transport/buffer.d only (18 added, 3 removed lines).
+Regression delta: tests/transport_test.d, new tests/dub.sdl; associated buffer
+contract text, changelog and compiler-recipe coverage inspected for context.
+Dependencies: containers-d 0.3.1 and error-d 0.4.2, copied from the exact selected
+registry-cache versions, not sibling development checkouts.
+
+Repository AGENTS.md and relevant local .workspace policy were read, including
+README, bounds/error/ownership/testing design principles, D language practice,
+quality gates on claims/invariants/failure semantics, repository baseline,
+Git review/evidence policy, and relevant roadmap/research/toolchain context.
+AGENTS.md's ../.workspace path is absent here; the repository's .workspace is
+available and was used and copied into the review evidence. No policy invented.
+
+The original checkout was read only. Head and base were exported using git
+archive into this directory. Source/dependency snapshots, own consumer, commands,
+full logs, oracle input corpus, result JSON and SHA-256 manifest are retained.
+No push, merge, release, DDox, source edit, dependency-cache edit or Dunia
+integration work was performed. No remote or hosted-check qualification claimed.
+
+Check: retainedReservation correctness and overflow
+--------------------------------------------------
+For each normally returning append, the new value is
+  max(previous reservation, min(maximumBytes, ceil(length/chunkSize)*chunkSize)).
+Constructor rejects chunkSize zero. The provider cannot exceed maximumBytes;
+the wrapper rejects an over-budget complete source before calling it. Therefore
+0 <= length <= maximumBytes, and all maximumBytes-length subtractions are valid.
+For a nonzero remainder, 0 < padding < chunkSize; the added amount is at most
+maximumBytes-length. Addition cannot overflow size_t, including at size_t.max.
+A zero remainder leaves length unchanged. Empty append and zero budget remain
+zero unless a prior retained reservation already exists; reset never reduces it.
+
+The independent consumer includes zero maximum, exact/partial final segments,
+per-write maximum vs total maximum, append and ByteSink write entry points,
+repeated empty/reset operations, invalid constructor, chunkSize=size_t.max with
+maximumBytes=1, and order-preserving borrowed chunk observation.
+
+Near-size_t.max arithmetic was separately tested by extracting the exact
+production rounding block (only buffer.length replaced by scalar logicalLength)
+and comparing it with a Python arbitrary-precision integer oracle. Both tested
+compilers passed 241,669 cases, covering binary boundaries, maximum values and
+25,000 seeded random triples. This validates production machine arithmetic; it
+does not claim runtime allocation of exabyte-sized buffers or 32-bit coverage.
+The static proof above independently establishes why the arithmetic is bounded.
+
+Check: stated logical reservation versus actual provider
+-------------------------------------------------------
+containers-d 0.3.1 acquireSegment allocates min(segmentSize, maximumLength-length)
+only when the tail is full and the reusable-segment stack is empty. The wrapper
+exposes neither consume nor its raw provider. Thus its normal operations only
+append and reset: the initial allocation sequence is full segments followed by
+at most one shortened final segment, and resets recycle all allocated segments.
+Later cycles may reorder that short segment, but cannot create extra retained
+payload beyond the configured maximum through these operations.
+
+The stated capacity is a retained payload-reservation upper bound. It excludes
+Segment objects, pointer arrays, returned chunks observation arrays, allocator
+alignment/metadata/rounding and RSS. It must not be used as an upper bound on
+whole-process memory, nor should chunkCount*chunkSize be substituted for it.
+
+Independent linker instrumentation of the real posix_memalign calls observed
+three payload requests of 3+3+2 bytes for chunkSize=3, maximumBytes=8. After reset,
+a three-byte append reused the two-byte final segment first, yielding readable
+chunk lengths [2,1], logical chunkCount=2 and retained capacity=8. This confirms
+why readable chunk count and retained reservation must be separate. Eighty more
+full reset/reuse cycles performed no new payload allocations and preserved all
+bytes. These observations passed on both compilers. They measure requested
+payload allocation, not allocator usable size or RSS.
+
+Check: reset/reuse and limit-failure atomicity
+--------------------------------------------
+The own public-root-import consumer exercised 225 (chunkSize, maximumBytes)
+configurations with 160 deterministic mixed actions each: 36,000 actions and
+572,719 checks per compiler including directed allocation/reuse checks.
+Checks compare results to an independently maintained byte-array model and a
+budget-ticket reservation model, checking byte order, readable length/chunks,
+retained capacity, total bound and accepted/failure counts after every action.
+Limits are rejected with limitExceeded and bytesWritten=0, preserving contents
+and reservation. Reset clears readable bytes/chunks, retains reservation, and
+allows smaller and subsequently larger complete reuse.
+
+Both head consumers PASS on DMD 2.111.0 and LDC 1.43.0. The identical consumer
+fails the reservation check on the base revision on both compilers, establishing
+that this check detects the corrected behavior rather than merely compiling.
+These are debug/default-bounds native Linux x86-64 runs, no -release, -noboundscheck
+or trust/safety suppressions.
+
+Check: failed partial writes and allocation failure
+--------------------------------------------------
+For this real ubyte provider, a short normally returning append is not reachable
+through a legal wrapper call: the provider's only normal short-return condition
+is maximumLength, and the wrapper preflights that same limit. The wrapper's
+fallback destinationFailure(accepted) branch was therefore not claimed as
+executed. Source review confirms its reservation update would use actual
+provider length before returning that failure, rather than requested length.
+No fake provider or modified production/dependency source was used to force it.
+
+It was possible to inject failure in the second real posix_memalign call with
+ENOMEM, without editing provider or production source. Both compilers throw
+OutOfMemoryError after accepting the first three bytes of an attempted five-byte
+append. Exploratory observation after catching that Error is:
+  length=3, chunks=[1,2,3], retained capacity=0.
+After reset length=0 and capacity remains 0; a later successful one-byte append
+updates capacity to 3 and reuses the allocation. Thus reservation accounting is
+not exception-safe across a caught allocation Error, and append does not return
+a WriteResult for this exhaustion path. The probe's exit zero means the expected
+fault observation was reproduced; it is not a claim that the capacity invariant
+holds after Error or that recovery is supported.
+
+This is retained as a scope limitation, not an actionable regression: D's local
+runtime defines Error as unrecoverable and warns that continuation is unsafe;
+the provider signals exhaustion through OutOfMemoryError, and the wrapper's
+atomicity promise in production Ddoc is explicitly with respect to configured
+limits. There is no established post-Error recovery contract here. A consumer
+requiring recoverable allocation failure cannot rely on this API's WriteResult
+for it. If that contract is introduced, it needs explicit provider/error-model
+and reservation-accounting work; the current tests do not establish it.
+
+Check: permanent regression reach
+--------------------------------
+The added tests cover the original lost-capacity-after-reset defect, the final
+partial segment cap (3,8 -> capacity 8), reset chunkCount=0, and retaining the
+high-water reservation on a smaller reuse. The FileSink fixture now explicitly
+closes before reading, matching documented buffered-file lifetime semantics.
+The new tests/dub.sdl exposes the existing transport_test and consumer_probe
+unittest modules, while the root has no unittest blocks.
+
+Both unchanged committed test modules were independently built/run on each
+compiler from the isolated head snapshot. Production/dependencies were compiled
+without -unittest; only the two test modules were compiled with -unittest.
+Both report: '2 modules passed unittests' and the memory/range contract message.
+This reproduces fixture discovery scope; no new permanent tests were edited.
+
+One initial local LDC fixture-library command combined both package.d modules
+into an archive with colliding default package.o names. This was an independent
+harness invocation error, retained in ldc-1.43.0-contracts-library.log. Adding
+LDC -oq to qualify intermediate object filenames fixed the isolated harness;
+the resulting library, test build and runtime all pass. It is not attributed to
+the repository's DUB fixture or production code.
+
+The permanent added regression is small and appropriate for this correction.
+Broader zero-budget, huge-size arithmetic, recycled-short-segment shape and OOM
+observations come from this review; the repository's small test is not evidence
+for those broader properties by itself. Existing six-cell matrix receipts were
+not re-run or promoted to hosted/head evidence. This review's own logs identify
+the exact committed source snapshot even though older committed receipts record
+the parent SHA and a dirty tree together with content hashes.
+
+Toolchains and artifacts
+------------------------
+Floor comparison point: DMD64 2.111.0.
+Latest selected matrix point: LDC 1.43.0, DMD frontend 2.113.0, LLVM 22.1.8.
+These tested points do not establish a new minimum-support promise, nor claim
+that 1.43.0 is the latest version outside the repository's selected matrix.
+
+consumer.d / alloc_probe.c / run.py: independent public consumer, allocation
+  instrumentation and main runner; results.json and per-command *.log.
+arithmetic.d / arithmetic-cases.tsv / arithmetic-generation.json: exact extracted
+  block, independent expected corpus and scope of the arithmetic experiment.
+extra_checks.py / fix_ldc_fixture.py: arithmetic and committed fixture runs;
+  extra-results.json / ldc-fixture-results.json retain all invocation outcomes.
+head/ / base/: exact committed source snapshots.
+deps/: exact selected dependency source snapshots.
+workspace-policy/: policy used in this review.
+scope.json / review.diff / identity.json / manifest.sha256: revision, scope,
+  source/tool identity and retained artifact integrity.
+
+Verdict remains scoped no actionable findings. Allocation-Error recovery,
+physical memory/RSS limits, all-six-compiler qualification, portability, HTTP
+integration, documentation rendering and release readiness are not certified.

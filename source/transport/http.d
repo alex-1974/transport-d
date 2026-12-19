@@ -153,6 +153,12 @@ private ulong parseTotalLength(string value) @safe pure nothrow
 private bool validContentRange(string value, ulong offset, size_t bodyLength,
     ulong totalLength) @safe pure nothrow
 {
+    // A successful partial response must identify the complete resource.
+    // `bytes */N` is only meaningful for a 416 response; accepting an
+    // unparseable or wildcard total here would make sourceInfo fabricate an
+    // unknown-length response as if it were valid range metadata.
+    if (totalLength == ulong.max)
+        return false;
     auto fields = value.strip.split("/");
     if (fields.length != 2 || fields[0].strip.split(" ").length != 2)
         return false;

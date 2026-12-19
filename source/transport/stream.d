@@ -83,7 +83,7 @@ class FileReader : ByteReader
             count = cast(size_t)(length - offset);
         try
         {
-            auto received = file.rawRead(destination[0 .. count]);
+            auto received = trustedRawRead(file, destination[0 .. count]);
             offset += received.length;
             return received.length == count
                 ? ReadResult.success(ReadValue(received.length))
@@ -91,6 +91,11 @@ class FileReader : ByteReader
         }
         catch (Exception) return ReadResult.failure(ReadFailure(ReadError.sourceFailure, 0));
     }
+}
+
+private ubyte[] trustedRawRead(ref File file, ubyte[] destination) @trusted
+{
+    return file.rawRead(destination);
 }
 
 class SinkWriter : ByteWriter

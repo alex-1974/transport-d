@@ -1,0 +1,8 @@
+{
+  "oracle": "min(maximum, ceil(logicalLength / chunkSize) * chunkSize), arbitrary-precision Python integer arithmetic",
+  "seed": 274031,
+  "cases": 241669,
+  "machine_bits": 64,
+  "production_fragment": "exact retained reservation rounding block extracted from committed buffer.d, with buffer.length replaced by scalar parameter logicalLength",
+  "limitation": "near-size_t.max cases validate extracted production arithmetic, not impossible exabyte runtime allocations"
+}

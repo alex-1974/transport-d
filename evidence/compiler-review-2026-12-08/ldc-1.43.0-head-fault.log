@@ -1,0 +1,6 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/tmp/transport-compiler-independent-review/ldc-1.43.0-head/consumer", "fault"]
+OOM observation: caught=true length=3 capacity=0 allocation calls=2 successful payload bytes=3
+OOM reset observation: length=0 capacity=0
+
+exit_code: 0

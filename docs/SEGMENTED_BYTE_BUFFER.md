@@ -26,8 +26,9 @@ received.reset();
 - `chunkSize`: maximum size of one acquired chunk;
 - `maximumBytes`: maximum logical payload accepted;
 - `length`: bytes currently retained;
-- `capacity`: bytes reserved in acquired chunks;
-- `chunkCount`: number of acquired chunks;
+- `capacity`: retained segment-size payload reservation upper bound, capped by
+  `maximumBytes`; excludes allocator metadata and is not an RSS measurement;
+- `chunkCount`: number of logical chunks currently containing readable bytes;
 - `chunks`: ordered borrowed byte chunks;
 - `append`: accept a complete input chunk or reject it without partial input;
 - `reset`: clear logical contents while retaining acquired capacity.

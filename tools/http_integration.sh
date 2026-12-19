@@ -20,7 +20,11 @@ import_flags=("-I=source" "-I=../containers-d/source")
 for path in "${dub_import_paths[@]}"; do
     import_flags+=("-I=$path")
 done
-error_d_source="$(dub describe --data=source-files --data-list | grep '/error_d.d$' | head -n 1)"
+error_d_source="$(find "${DUB_PACKAGE_PATH:-$HOME/.dub/packages}" -path '*/error_d.d' -print -quit 2>/dev/null)"
+if [[ -z "$error_d_source" ]]; then
+    echo "error-d source file not found" >&2
+    exit 1
+fi
 
 dmd "${import_flags[@]}" \
     "$error_d_source" \

@@ -1,0 +1,35 @@
+name: portability checks
+
+# Deliberately separate from the Linux / DUB 1.40.0 comparison.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portability:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-2022]
+        compiler: [dmd-2.113.0, ldc-1.43.0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.compiler }}
+          dub: any
+      - name: Run with bundled DUB and record its actual version
+        shell: bash
+        env:
+          EXPECTED: ${{ matrix.compiler }}
+          DUB: dub
+        run: python3 tools/test-compiler-matrix.py --compiler "$DC" --expected "$EXPECTED" --portable --fast --output evidence/compiler-matrix/portability
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portability-${{ matrix.os }}-${{ matrix.compiler }}
+          path: evidence/compiler-matrix/portability/
+          if-no-files-found: error

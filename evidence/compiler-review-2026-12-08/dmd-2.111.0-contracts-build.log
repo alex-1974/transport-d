@@ -1,0 +1,4 @@
+cwd: /tmp/transport-compiler-independent-review
+command: ["/home/alexander/.local/bin/dmd-2.111.0", "-g", "-w", "-unittest", "-I/tmp/transport-compiler-independent-review/head/source", "-I/tmp/transport-compiler-independent-review/deps/containers-d/source", "-I/tmp/transport-compiler-independent-review/deps/error-d/source", "/tmp/transport-compiler-independent-review/head/tests/consumer_probe.d", "/tmp/transport-compiler-independent-review/head/tests/transport_test.d", "/tmp/transport-compiler-independent-review/contract_main.d", "/tmp/transport-compiler-independent-review/dmd-2.111.0-head/production.a", "-of=/tmp/transport-compiler-independent-review/dmd-2.111.0-head/contracts"]
+
+exit_code: 0
