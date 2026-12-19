@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.3
+
+- Include the declared MIT license in the source package.
+- Carry forward the Windows file I/O build fix and portable test fixtures from
+  the v0.2.2 tag.
+
 ## 0.2.2
 
 - Use the platform temporary directory in the transport test suite instead of
