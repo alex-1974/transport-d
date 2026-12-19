@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.2.2
+
+- Use the platform temporary directory in the transport test suite instead of
+  hard-coded `/tmp` paths.
+- Preserve the bounded transport, HTTP range and file-I/O fixes from the
+  `develop` release line.
+
 - Keep the wrapper's bounded payload-capacity reservation after reset; report
   logical readable chunk count separately. The reservation is an explicit
   upper bound, rather than a physical allocator/RSS measurement.
